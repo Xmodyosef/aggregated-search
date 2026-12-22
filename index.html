@@ -22,7 +22,7 @@ h2{font-size:20px;margin:22px 0 10px}h2 span{color:#7d97ad;font-size:14px;font-w
 <div class="search"><input id="q" placeholder="اكتب كلمة البحث هنا..." enterkeyhint="search"><button onclick="voice()">🎤</button></div>
 <div class="big"><button class="orange" onclick="openAll()">افتح الكل مرة وحدة<small id="cnt"></small></button>
 <button class="teal" onclick="merged()">نتائج مدمجة في صفحة وحدة<small>عدة محركات مدموجة ومرتبة معاً</small></button></div>
-<button class="gh" onclick="gh()">🐙 ابحث في GitHub فقط</button>
+<div class="big"><button class="gh" onclick="gh()">🐙 ابحث في GitHub فقط</button><button class="gh" style="background:#1a2b1a;border-color:#238636" onclick="ghr()">📦 GitHub Releases<small style="display:block;font-weight:400;font-size:12px;margin-top:4px">مشاريع فيها إصدارات للتنزيل</small></button></div>
 <div class="chips" id="quick"></div>
 <div class="chips" id="filters"></div>
 <div id="out"></div>
@@ -63,6 +63,7 @@ function go(i){if(!q.value.trim()){q.focus();return}location.href=url(i)}
 function openAll(){if(!q.value.trim()){q.focus();return}sel.forEach(i=>window.open(url(i),'_blank'))}
 function merged(){if(!q.value.trim()){q.focus();return}location.href='https://search.lumy.live/search?q='+encodeURIComponent(q.value.trim())}
 function gh(){if(!q.value.trim()){q.focus();return}location.href='https://github.com/search?q='+encodeURIComponent(q.value.trim())+'&type=repositories'}
+function ghr(){if(!q.value.trim()){q.focus();return}location.href='https://github.com/search?q='+encodeURIComponent(q.value.trim())+'+release&type=repositories&s=stars&o=desc'}
 function voice(){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('البحث الصوتي غير متاح هنا');return}var r=new R();r.lang='ar-SA';r.onresult=e=>{q.value=e.results[0][0].transcript};r.start()}
 q.addEventListener('keydown',e=>{if(e.key=='Enter')merged()});
 render();
