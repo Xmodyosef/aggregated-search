@@ -1,0 +1,52 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البحث المجمع</title>
+<style>body{font-family:-apple-system,sans-serif;background:#111;color:#fff;margin:0;padding:40px 18px;text-align:center}
+h1{font-size:26px}input{width:100%;max-width:520px;padding:16px;border-radius:16px;border:0;font-size:18px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;max-width:640px;margin:22px auto}
+button{padding:15px;border:0;border-radius:14px;background:#26262e;color:#fff;font-size:16px;cursor:pointer}
+button:active{background:#3a3a46}</style></head><body>
+<h1>🔎 البحث المجمع</h1>
+<input id="q" placeholder="اكتب كلمة البحث…" autofocus>
+<div style="margin:18px auto;max-width:640px;display:grid;gap:10px">
+<button style="background:#0a84ff;font-size:18px;padding:17px" onclick="allTabs()">🚀 ابحث في الكل مرة وحدة (كل المحركات)</button>
+<button style="background:#30d158;color:#000;font-size:17px;padding:16px" onclick="merged()">🧩 نتائج مدمجة في صفحة وحدة (SearXNG)</button>
+</div><div class="grid" id="g"></div>
+<script>
+var E=[['Google','https://www.google.com/search?q=%s'],['Bing','https://www.bing.com/search?q=%s'],['DuckDuckGo','https://duckduckgo.com/?q=%s'],['Brave','https://search.brave.com/search?q=%s'],['Yandex','https://yandex.com/search/?text=%s'],['YouTube','https://www.youtube.com/results?search_query=%s'],['X','https://x.com/search?q=%s'],['GitHub','https://github.com/search?q=%s'],['Perplexity','https://www.perplexity.ai/search?q=%s'],['ChatGPT','https://chatgpt.com/?hints=search&q=%s'],['ويكيبيديا','https://ar.wikipedia.org/w/index.php?search=%s'],['صور Google','https://www.google.com/search?tbm=isch&q=%s'],
+['تلجرام','https://www.google.com/search?q=site%3At.me+%s'],
+['X تويتر','https://x.com/search?q=%s&f=live'],
+['انستقرام','https://www.google.com/search?q=site%3Ainstagram.com+%s'],
+['تيك توك','https://www.tiktok.com/search?q=%s'],
+['فيسبوك','https://www.facebook.com/search/top?q=%s'],
+['Reddit','https://www.reddit.com/search/?q=%s'],
+['أمازون','https://www.amazon.com/s?k=%s'],
+['خرائط Google','https://www.google.com/maps/search/%s'],
+['أخبار Google','https://news.google.com/search?q=%s&hl=ar'],
+['🇨🇳 الصين Baidu','https://www.baidu.com/s?wd=%s'],
+['🇷🇺 روسيا Yandex','https://yandex.ru/search/?text=%s'],
+['🇯🇵 اليابان Yahoo','https://search.yahoo.co.jp/search?p=%s'],
+['🇰🇷 كوريا Naver','https://search.naver.com/search.naver?query=%s'],
+['🇺🇸 أمريكا Google','https://www.google.com/search?q=%s&gl=us&hl=en'],
+['🇬🇧 إنجلترا Google','https://www.google.co.uk/search?q=%s&gl=gb&hl=en'],
+['🇩🇪 ألمانيا Google','https://www.google.de/search?q=%s&gl=de&hl=de'],
+['🇫🇷 فرنسا Google','https://www.google.fr/search?q=%s&gl=fr&hl=fr'],
+['🇮🇳 الهند Google','https://www.google.co.in/search?q=%s&gl=in&hl=en'],
+['🇹🇷 تركيا Google','https://www.google.com.tr/search?q=%s&gl=tr&hl=tr'],
+['🇴🇲 عُمان Google','https://www.google.com.om/search?q=%s&gl=om&hl=ar'],
+['🇸🇦 السعودية Google','https://www.google.com.sa/search?q=%s&gl=sa&hl=ar'],
+['🇦🇪 الإمارات Google','https://www.google.ae/search?q=%s&gl=ae&hl=ar'],
+['🇪🇬 مصر Google','https://www.google.com.eg/search?q=%s&gl=eg&hl=ar'],
+['🇧🇷 البرازيل Google','https://www.google.com.br/search?q=%s&gl=br&hl=pt'],
+['🇦🇺 أستراليا Google','https://www.google.com.au/search?q=%s&gl=au&hl=en'],
+['🇨🇦 كندا Google','https://www.google.ca/search?q=%s&gl=ca&hl=en'],
+['🇪🇸 إسبانيا Google','https://www.google.es/search?q=%s&gl=es&hl=es'],
+['🇮🇹 إيطاليا Google','https://www.google.it/search?q=%s&gl=it&hl=it'],
+['🇮🇩 إندونيسيا Google','https://www.google.co.id/search?q=%s&gl=id&hl=id']]];
+var q=document.getElementById('q'),g=document.getElementById('g');
+E.forEach(function(e){var b=document.createElement('button');b.textContent=e[0];
+b.onclick=function(){if(q.value.trim())location.href=e[1].replace('%s',encodeURIComponent(q.value.trim()));};g.appendChild(b);});
+function allTabs(){var v=q.value.trim();if(!v)return;E.forEach(function(e){window.open(e[1].replace('%s',encodeURIComponent(v)),'_blank');});}
+function merged(){var v=q.value.trim();if(!v)return;location.href='https://search.lumy.live/search?q='+encodeURIComponent(v);}
+q.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&q.value.trim())location.href=E[0][1].replace('%s',encodeURIComponent(q.value.trim()));});
+</script></body></html>
