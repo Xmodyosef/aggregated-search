@@ -45,6 +45,7 @@ button:active{background:#3a3a46}</style></head><body>
 <input id="q" placeholder="اكتب كلمة البحث…" autofocus>
 <div style="margin:18px auto;max-width:640px;display:grid;gap:10px">
 <button style="background:#0a84ff;font-size:18px;padding:17px" onclick="allTabs()">🚀 ابحث في الكل مرة وحدة (كل المحركات)</button>
+<button style="background:#24292f;border:1px solid #444;font-size:17px;padding:16px" onclick="gh()">🐙 ابحث في GitHub فقط</button>
 <button style="background:#30d158;color:#000;font-size:17px;padding:16px" onclick="merged()">🧩 نتائج مدمجة في صفحة وحدة (SearXNG)</button>
 </div><div class="grid" id="g"></div>
 <script>
@@ -82,6 +83,7 @@ var q=document.getElementById('q'),g=document.getElementById('g');
 E.forEach(function(e){var b=document.createElement('button');b.textContent=e[0];
 b.onclick=function(){if(q.value.trim())location.href=e[1].replace('%s',encodeURIComponent(q.value.trim()));};g.appendChild(b);});
 function allTabs(){var v=q.value.trim();if(!v)return;E.forEach(function(e){window.open(e[1].replace('%s',encodeURIComponent(v)),'_blank');});}
+function gh(){var v=q.value.trim();if(!v)return;location.href='https://github.com/search?q='+encodeURIComponent(v)+'&type=repositories';}
 function merged(){var v=q.value.trim();if(!v)return;location.href='https://search.lumy.live/search?q='+encodeURIComponent(v);}
 q.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&q.value.trim())location.href=E[0][1].replace('%s',encodeURIComponent(q.value.trim()));});
 </script></body></html>
