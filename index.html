@@ -1,89 +1,68 @@
-<!,
-['Spokeo أشخاص','https://www.spokeo.com/search?q=%s'],
-['Pipl أشخاص','https://pipl.com/search/?q=%s'],
-['Intelius خلفية','https://www.intelius.com/search/?q=%s'],
-['PACER محاكم أمريكا','https://pacer.uscourts.gov/'],
-['Black Book سجلات','https://www.blackbookonline.info/'],
-['Whitepages هواتف','https://www.whitepages.com/search/FindPerson?utf8=%E2%9C%93&who=%s'],
-['AnyWho هواتف','https://www.anywho.com/search?q=%s'],
-['Dogpile مجمع','https://www.dogpile.com/serp?q=%s'],
-['Grep.app كود','https://grep.app/search?q=%s'],
-['PublicWWW كود','https://publicwww.com/websites/%22%s%22/'],
-['SearchCode كود','https://searchcode.com/?q=%s'],
-['Ahmia أونيون','https://ahmia.fi/search/?q=%s'],
-['DarkSearch','https://darksearch.io/search?query=%s'],
-['OnionScan','https://github.com/s-rah/onionscan'],
-['DarkOwl','https://www.darkowl.com/'],
-['Wayback أرشيف','https://web.archive.org/web/*/%s'],
-['CachedView كاش','https://cachedview.nl/'],
-['Archive.today','https://archive.today/newest/%s'],
-['أرشيف بريطانيا','https://discovery.nationalarchives.gov.uk/results/r?_q=%s'],
-['أرشيف أمريكا','https://catalog.archives.gov/search?q=%s']],
-['Copilot','https://copilot.microsoft.com/?q=%s'],
-['GreasyFork سكربتات','https://greasyfork.org/en/scripts?q=%s'],
-['Qwant','https://www.qwant.com/?q=%s'],
-['Startpage','https://www.startpage.com/sp/search?query=%s'],
-['Ecosia','https://www.ecosia.org/search?q=%s'],
-['Mojeek','https://www.mojeek.com/search?q=%s'],
-['Yahoo','https://search.yahoo.com/search?p=%s'],
-['Pinterest','https://www.pinterest.com/search/pins/?q=%s'],
-['LinkedIn','https://www.linkedin.com/search/results/all/?keywords=%s'],
-['eBay','https://www.ebay.com/sch/i.html?_nkw=%s'],
-['AliExpress','https://www.aliexpress.com/wholesale?SearchText=%s'],
-['GitHub كود','https://github.com/search?q=%s&type=code'],
-['Stack Overflow','https://stackoverflow.com/search?q=%s'],
-['ترجمة Google','https://translate.google.com/?sl=auto&tl=ar&text=%s&op=translate'],
-['خرائط Apple','https://maps.apple.com/?q=%s']]doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>البحث المجمع</title>
-<style>body{font-family:-apple-system,sans-serif;background:#111;color:#fff;margin:0;padding:40px 18px;text-align:center}
-h1{font-size:26px}input{width:100%;max-width:520px;padding:16px;border-radius:16px;border:0;font-size:18px;box-sizing:border-box}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;max-width:640px;margin:22px auto}
-button{padding:15px;border:0;border-radius:14px;background:#26262e;color:#fff;font-size:16px;cursor:pointer}
-button:active{background:#3a3a46}</style></head><body>
-<h1>🔎 البحث المجمع</h1>
-<input id="q" placeholder="اكتب كلمة البحث…" autofocus>
-<div style="margin:18px auto;max-width:640px;display:grid;gap:10px">
-<button style="background:#0a84ff;font-size:18px;padding:17px" onclick="allTabs()">🚀 ابحث في الكل مرة وحدة (كل المحركات)</button>
-<button style="background:#24292f;border:1px solid #444;font-size:17px;padding:16px" onclick="gh()">🐙 ابحث في GitHub فقط</button>
-<button style="background:#30d158;color:#000;font-size:17px;padding:16px" onclick="merged()">🧩 نتائج مدمجة في صفحة وحدة (SearXNG)</button>
-</div><div class="grid" id="g"></div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البحث المجمع</title><style>
+*{box-sizing:border-box;font-family:-apple-system,system-ui,sans-serif}body{margin:0;background:#07111f;color:#e8f0f8;padding:20px 16px 40px}
+h1{font-size:42px;margin:10px 0}h1 i{color:#2ee6c8;font-style:normal}p{color:#9db4c8;line-height:1.7}
+.search{display:flex;gap:8px;background:#0d1d33;border:1px solid #1e3a5c;border-radius:18px;padding:8px}
+.search input{flex:1;background:none;border:0;color:#fff;font-size:18px;outline:0}.search button{background:#122a47;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-size:18px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.big button{border:0;border-radius:18px;padding:18px 10px;font-size:18px;font-weight:700;cursor:pointer}
+.orange{background:linear-gradient(135deg,#ff9f1a,#ff7b00);color:#1a1000}.teal{background:#2ee6c8;color:#04231d}.gh{width:100%;background:#161b22;color:#fff;border:1px solid #30363d;border-radius:18px;padding:16px;font-size:17px;font-weight:700}
+.big small{display:block;font-weight:400;font-size:13px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chip{background:#0d1d33;color:#cfe0ef;border:1px solid #1e3a5c;border-radius:99px;padding:9px 16px;cursor:pointer}.chip.on{border-color:#2ee6c8;color:#2ee6c8}
+h2{font-size:20px;margin:22px 0 10px}h2 span{color:#7d97ad;font-size:14px;font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#0a1a2e;border:1px solid #173354;border-radius:18px;padding:14px;cursor:pointer}
+.card.sel{border-color:#2ee6c8}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ico{width:46px;height:46px;border-radius:12px;background:#1b4f72;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+.name{font-weight:700;word-break:break-word}.dom{color:#7d97ad;font-size:12px;direction:ltr;text-align:right}
+.inc{margin-top:12px;text-align:center;border:1px solid #1e3a5c;border-radius:12px;padding:9px;color:#7d97ad;font-size:14px}
+.card.sel .inc{color:#2ee6c8;border-color:#14532d;background:#06281f}
+.note{color:#7d97ad;font-size:13px;margin-top:24px;line-height:1.8}
+</style></head><body>
+<h1>البحث المجمع<i>.</i></h1>
+<p>اكتب كلمة وحدة، وتظهر لك <b style="color:#fff">كل المواقع مجمّعة</b> تحتها جاهزة بنفس الكلمة — اضغط أي موقع، أو افتحها كلها مرة وحدة.</p>
+<div class="search"><input id="q" placeholder="اكتب كلمة البحث هنا..." enterkeyhint="search"><button onclick="voice()">🎤</button></div>
+<div class="big"><button class="orange" onclick="openAll()">افتح الكل مرة وحدة<small id="cnt"></small></button>
+<button class="teal" onclick="merged()">نتائج مدمجة في صفحة وحدة<small>عدة محركات مدموجة ومرتبة معاً</small></button></div>
+<button class="gh" onclick="gh()">🐙 ابحث في GitHub فقط</button>
+<div class="chips" id="quick"></div>
+<div class="chips" id="filters"></div>
+<div id="out"></div>
+<p class="note">تلجرام وانستقرام عبر بحث Google المقيد بموقعيهما. النتائج المدمجة عبر SearXNG عام، لا تبحث فيها عن شي خاص. إذا حجب Safari التبويبات اسمح بالنوافذ المنبثقة لهذه الصفحة.</p>
 <script>
-var E=[['Google','https://www.google.com/search?q=%s'],['Bing','https://www.bing.com/search?q=%s'],['DuckDuckGo','https://duckduckgo.com/?q=%s'],['Brave','https://search.brave.com/search?q=%s'],['Yandex','https://yandex.com/search/?text=%s'],['YouTube','https://www.youtube.com/results?search_query=%s'],['X','https://x.com/search?q=%s'],['GitHub','https://github.com/search?q=%s'],['Perplexity','https://www.perplexity.ai/search?q=%s'],['ChatGPT','https://chatgpt.com/?hints=search&q=%s'],['ويكيبيديا','https://ar.wikipedia.org/w/index.php?search=%s'],['صور Google','https://www.google.com/search?tbm=isch&q=%s'],
-['تلجرام','https://www.google.com/search?q=site%3At.me+%s'],
-['X تويتر','https://x.com/search?q=%s&f=live'],
-['انستقرام','https://www.google.com/search?q=site%3Ainstagram.com+%s'],
-['تيك توك','https://www.tiktok.com/search?q=%s'],
-['فيسبوك','https://www.facebook.com/search/top?q=%s'],
-['Reddit','https://www.reddit.com/search/?q=%s'],
-['أمازون','https://www.amazon.com/s?k=%s'],
-['خرائط Google','https://www.google.com/maps/search/%s'],
-['أخبار Google','https://news.google.com/search?q=%s&hl=ar'],
-['🇨🇳 الصين Baidu','https://www.baidu.com/s?wd=%s'],
-['🇷🇺 روسيا Yandex','https://yandex.ru/search/?text=%s'],
-['🇯🇵 اليابان Yahoo','https://search.yahoo.co.jp/search?p=%s'],
-['🇰🇷 كوريا Naver','https://search.naver.com/search.naver?query=%s'],
-['🇺🇸 أمريكا Google','https://www.google.com/search?q=%s&gl=us&hl=en'],
-['🇬🇧 إنجلترا Google','https://www.google.co.uk/search?q=%s&gl=gb&hl=en'],
-['🇩🇪 ألمانيا Google','https://www.google.de/search?q=%s&gl=de&hl=de'],
-['🇫🇷 فرنسا Google','https://www.google.fr/search?q=%s&gl=fr&hl=fr'],
-['🇮🇳 الهند Google','https://www.google.co.in/search?q=%s&gl=in&hl=en'],
-['🇹🇷 تركيا Google','https://www.google.com.tr/search?q=%s&gl=tr&hl=tr'],
-['🇴🇲 عُمان Google','https://www.google.com.om/search?q=%s&gl=om&hl=ar'],
-['🇸🇦 السعودية Google','https://www.google.com.sa/search?q=%s&gl=sa&hl=ar'],
-['🇦🇪 الإمارات Google','https://www.google.ae/search?q=%s&gl=ae&hl=ar'],
-['🇪🇬 مصر Google','https://www.google.com.eg/search?q=%s&gl=eg&hl=ar'],
-['🇧🇷 البرازيل Google','https://www.google.com.br/search?q=%s&gl=br&hl=pt'],
-['🇦🇺 أستراليا Google','https://www.google.com.au/search?q=%s&gl=au&hl=en'],
-['🇨🇦 كندا Google','https://www.google.ca/search?q=%s&gl=ca&hl=en'],
-['🇪🇸 إسبانيا Google','https://www.google.es/search?q=%s&gl=es&hl=es'],
-['🇮🇹 إيطاليا Google','https://www.google.it/search?q=%s&gl=it&hl=it'],
-['🇮🇩 إندونيسيا Google','https://www.google.co.id/search?q=%s&gl=id&hl=id']];
-var q=document.getElementById('q'),g=document.getElementById('g');
-E.forEach(function(e){var b=document.createElement('button');b.textContent=e[0];
-b.onclick=function(){if(q.value.trim())location.href=e[1].replace('%s',encodeURIComponent(q.value.trim()));};g.appendChild(b);});
-function allTabs(){var v=q.value.trim();if(!v)return;E.forEach(function(e){window.open(e[1].replace('%s',encodeURIComponent(v)),'_blank');});}
-function gh(){var v=q.value.trim();if(!v)return;location.href='https://github.com/search?q='+encodeURIComponent(v)+'&type=repositories';}
-function merged(){var v=q.value.trim();if(!v)return;location.href='https://search.lumy.live/search?q='+encodeURIComponent(v);}
-q.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&q.value.trim())location.href=E[0][1].replace('%s',encodeURIComponent(q.value.trim()));});
+var E=[{"n": "Google", "u": "https://www.google.com/search?q=%s", "c": "محركات"}, {"n": "Bing", "u": "https://www.bing.com/search?q=%s", "c": "محركات"}, {"n": "DuckDuckGo", "u": "https://duckduckgo.com/?q=%s", "c": "محركات"}, {"n": "Brave", "u": "https://search.brave.com/search?q=%s", "c": "محركات"}, {"n": "Yandex", "u": "https://yandex.com/search/?text=%s", "c": "محركات"}, {"n": "YouTube", "u": "https://www.youtube.com/results?search_query=%s", "c": "فيديو وصور"}, {"n": "X", "u": "https://x.com/search?q=%s", "c": "محركات"}, {"n": "GitHub", "u": "https://github.com/search?q=%s", "c": "معرفة وتقنية"}, {"n": "Perplexity", "u": "https://www.perplexity.ai/search?q=%s", "c": "ذكاء اصطناعي"}, {"n": "ChatGPT", "u": "https://chatgpt.com/?hints=search&q=%s", "c": "ذكاء اصطناعي"}, {"n": "ويكيبيديا", "u": "https://ar.wikipedia.org/w/index.php?search=%s", "c": "معرفة وتقنية"}, {"n": "صور Google", "u": "https://www.google.com/search?tbm=isch&q=%s", "c": "محركات"}, {"n": "تلجرام", "u": "https://www.google.com/search?q=site%3At.me+%s", "c": "سوشيال"}, {"n": "X تويتر", "u": "https://x.com/search?q=%s&f=live", "c": "سوشيال"}, {"n": "انستقرام", "u": "https://www.google.com/search?q=site%3Ainstagram.com+%s", "c": "سوشيال"}, {"n": "تيك توك", "u": "https://www.tiktok.com/search?q=%s", "c": "محركات"}, {"n": "فيسبوك", "u": "https://www.facebook.com/search/top?q=%s", "c": "سوشيال"}, {"n": "Reddit", "u": "https://www.reddit.com/search/?q=%s", "c": "سوشيال"}, {"n": "أمازون", "u": "https://www.amazon.com/s?k=%s", "c": "تسوق وخرائط"}, {"n": "خرائط Google", "u": "https://www.google.com/maps/search/%s", "c": "محركات"}, {"n": "أخبار Google", "u": "https://news.google.com/search?q=%s&hl=ar", "c": "محركات"}, {"n": "🇨🇳 الصين Baidu", "u": "https://www.baidu.com/s?wd=%s", "c": "محركات"}, {"n": "🇷🇺 روسيا Yandex", "u": "https://yandex.ru/search/?text=%s", "c": "محركات"}, {"n": "🇯🇵 اليابان Yahoo", "u": "https://search.yahoo.co.jp/search?p=%s", "c": "محركات"}, {"n": "🇰🇷 كوريا Naver", "u": "https://search.naver.com/search.naver?query=%s", "c": "دول"}, {"n": "🇺🇸 أمريكا Google", "u": "https://www.google.com/search?q=%s&gl=us&hl=en", "c": "محركات"}, {"n": "🇬🇧 إنجلترا Google", "u": "https://www.google.co.uk/search?q=%s&gl=gb&hl=en", "c": "محركات"}, {"n": "🇩🇪 ألمانيا Google", "u": "https://www.google.de/search?q=%s&gl=de&hl=de", "c": "محركات"}, {"n": "🇫🇷 فرنسا Google", "u": "https://www.google.fr/search?q=%s&gl=fr&hl=fr", "c": "محركات"}, {"n": "🇮🇳 الهند Google", "u": "https://www.google.co.in/search?q=%s&gl=in&hl=en", "c": "محركات"}, {"n": "🇹🇷 تركيا Google", "u": "https://www.google.com.tr/search?q=%s&gl=tr&hl=tr", "c": "محركات"}, {"n": "🇴🇲 عُمان Google", "u": "https://www.google.com.om/search?q=%s&gl=om&hl=ar", "c": "محركات"}, {"n": "🇸🇦 السعودية Google", "u": "https://www.google.com.sa/search?q=%s&gl=sa&hl=ar", "c": "محركات"}, {"n": "🇦🇪 الإمارات Google", "u": "https://www.google.ae/search?q=%s&gl=ae&hl=ar", "c": "محركات"}, {"n": "🇪🇬 مصر Google", "u": "https://www.google.com.eg/search?q=%s&gl=eg&hl=ar", "c": "محركات"}, {"n": "🇧🇷 البرازيل Google", "u": "https://www.google.com.br/search?q=%s&gl=br&hl=pt", "c": "محركات"}, {"n": "🇦🇺 أستراليا Google", "u": "https://www.google.com.au/search?q=%s&gl=au&hl=en", "c": "محركات"}, {"n": "🇨🇦 كندا Google", "u": "https://www.google.ca/search?q=%s&gl=ca&hl=en", "c": "محركات"}, {"n": "🇪🇸 إسبانيا Google", "u": "https://www.google.es/search?q=%s&gl=es&hl=es", "c": "محركات"}, {"n": "🇮🇹 إيطاليا Google", "u": "https://www.google.it/search?q=%s&gl=it&hl=it", "c": "محركات"}, {"n": "🇮🇩 إندونيسيا Google", "u": "https://www.google.co.id/search?q=%s&gl=id&hl=id", "c": "محركات"}];
+var sel=new Set(),filter='الكل';
+var basic=['Google','Bing','DuckDuckGo','Brave','Yandex','YouTube','تلجرام','X تويتر','GitHub','Perplexity','ChatGPT','ويكيبيديا عربي'];
+function isBasic(e){return basic.some(b=>e.n.indexOf(b)>-1)}
+E.forEach((e,i)=>{if(isBasic(e))sel.add(i)});
+var q=document.getElementById('q');
+function dom(u){try{return new URL(u).hostname.replace('www.','')}catch(x){return ''}}
+function render(){
+ var cats=['الكل',...new Set(E.map(e=>e.c))];
+ document.getElementById('filters').innerHTML='<span style="align-self:center">عرض:</span>'+cats.map(c=>'<button class="chip '+(filter==c?'on':'')+'" onclick="filter=''+c+'';render()">'+c+'</button>').join('');
+ document.getElementById('quick').innerHTML='<span style="align-self:center">تحديد سريع لزر «افتح الكل»:</span>'
+ +'<button class="chip" onclick="setSel('basic')">الأساسي</button><button class="chip" onclick="setSel('all')">كل المواقع</button>'
+ +'<button class="chip" onclick="setSel('social')">سوشيال فقط</button><button class="chip" onclick="setSel('none')">بدون تحديد</button>';
+ document.getElementById('cnt').textContent='يفتح '+sel.size+' موقع محدد في تبويبات';
+ var html='';
+ [...new Set(E.map(e=>e.c))].forEach(c=>{
+  if(filter!='الكل'&&filter!=c)return;
+  var items=E.map((e,i)=>[e,i]).filter(x=>x[0].c==c);
+  html+='<h2>'+c+' <span>'+items.length+' مواقع</span></h2><div class="grid">';
+  items.forEach(([e,i])=>{
+   html+='<div class="card '+(sel.has(i)?'sel':'')+'" onclick="go('+i+')"><div class="top"><div><div class="name">'+e.n+'</div><div class="dom">'+dom(e.u)+'</div></div><div class="ico">'+e.n.replace(/[^A-Za-z]/g,'').slice(0,1).toUpperCase()+'</div></div>'
+   +'<div class="inc" onclick="event.stopPropagation();toggle('+i+')">'+(sel.has(i)?'✓ مضمّن في «افتح الكل»':'إضافة إلى «افتح الكل»')+'</div></div>';
+  });
+  html+='</div>';
+ });
+ document.getElementById('out').innerHTML=html;
+}
+function setSel(m){sel.clear();E.forEach((e,i)=>{if(m=='all'||(m=='basic'&&isBasic(e))||(m=='social'&&e.c=='سوشيال'))sel.add(i)});render()}
+function toggle(i){sel.has(i)?sel.delete(i):sel.add(i);render()}
+function url(i){return E[i].u.replace('%s',encodeURIComponent(q.value.trim()))}
+function go(i){if(!q.value.trim()){q.focus();return}location.href=url(i)}
+function openAll(){if(!q.value.trim()){q.focus();return}sel.forEach(i=>window.open(url(i),'_blank'))}
+function merged(){if(!q.value.trim()){q.focus();return}location.href='https://search.lumy.live/search?q='+encodeURIComponent(q.value.trim())}
+function gh(){if(!q.value.trim()){q.focus();return}location.href='https://github.com/search?q='+encodeURIComponent(q.value.trim())+'&type=repositories'}
+function voice(){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('البحث الصوتي غير متاح هنا');return}var r=new R();r.lang='ar-SA';r.onresult=e=>{q.value=e.results[0][0].transcript};r.start()}
+q.addEventListener('keydown',e=>{if(e.key=='Enter')merged()});
+render();
 </script></body></html>
