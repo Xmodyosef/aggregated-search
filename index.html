@@ -77,7 +77,7 @@ var E=[['Google','https://www.google.com/search?q=%s'],['Bing','https://www.bing
 ['🇨🇦 كندا Google','https://www.google.ca/search?q=%s&gl=ca&hl=en'],
 ['🇪🇸 إسبانيا Google','https://www.google.es/search?q=%s&gl=es&hl=es'],
 ['🇮🇹 إيطاليا Google','https://www.google.it/search?q=%s&gl=it&hl=it'],
-['🇮🇩 إندونيسيا Google','https://www.google.co.id/search?q=%s&gl=id&hl=id']]];
+['🇮🇩 إندونيسيا Google','https://www.google.co.id/search?q=%s&gl=id&hl=id']];
 var q=document.getElementById('q'),g=document.getElementById('g');
 E.forEach(function(e){var b=document.createElement('button');b.textContent=e[0];
 b.onclick=function(){if(q.value.trim())location.href=e[1].replace('%s',encodeURIComponent(q.value.trim()));};g.appendChild(b);});
