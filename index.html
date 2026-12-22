@@ -39,8 +39,8 @@ function render(){
  var cats=['الكل',...new Set(E.map(e=>e.c))];
  document.getElementById('filters').innerHTML='<span style="align-self:center">عرض:</span>'+cats.map(c=>'<button class="chip '+(filter==c?'on':'')+'" onclick="setFilter(this.dataset.c)" data-c="'+c+'">'+c+'</button>').join('');
  document.getElementById('quick').innerHTML='<span style="align-self:center">تحديد سريع لزر «افتح الكل»:</span>'
- +'<button class="chip" onclick="setSel('basic')">الأساسي</button><button class="chip" onclick="setSel('all')">كل المواقع</button>'
- +'<button class="chip" onclick="setSel('social')">سوشيال فقط</button><button class="chip" onclick="setSel('none')">بدون تحديد</button>';
+ +'<button class="chip" onclick="setSel(\'basic\')">الأساسي</button><button class="chip" onclick="setSel(\'all\')">كل المواقع</button>'
+ +'<button class="chip" onclick="setSel(\'social\')">سوشيال فقط</button><button class="chip" onclick="setSel(\'none\')">بدون تحديد</button>';
  document.getElementById('cnt').textContent='يفتح '+sel.size+' موقع محدد في تبويبات';
  var html='';
  [...new Set(E.map(e=>e.c))].forEach(c=>{
